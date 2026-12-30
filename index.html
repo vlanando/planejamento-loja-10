@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Planejamento de tarefas e responsabilidades da Loja 10.">
+  <title>PLANEJAMENTO LOJA 10</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">10</div><div><h1>PLANEJAMENTO LOJA 10</h1><p>Organização da equipe e responsabilidades</p></div></div>
+      <div class="top-actions"><span class="save-state" id="saveState"><i></i> Salvamento automático</span><button class="icon-btn" id="backupBtn" title="Exportar backup" aria-label="Exportar backup">↓</button></div>
+    </header>
+    <nav class="tabs" aria-label="Navegação principal">
+      <button class="tab active" data-tab="board"><span>▦</span> Quadro de responsabilidades</button>
+      <button class="tab" data-tab="employees"><span>♙</span> Funcionários</button>
+      <button class="tab" data-tab="assign"><span>⇄</span> Distribuir funções</button>
+      <button class="tab" data-tab="share"><span>↗</span> Compartilhar no WhatsApp</button>
+    </nav>
+    <main>
+      <section class="page active" id="page-board">
+        <div class="page-heading"><div><div class="eyebrow">VISÃO GERAL</div><h2>Quadro de responsabilidades</h2><p>Acompanhe o andamento das atividades da loja.</p></div><button class="primary" id="newTaskBtn">＋ Nova tarefa</button></div>
+        <div class="stats" id="stats"></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="taskSearch" placeholder="Pesquisar tarefas..."></label><select id="filterEmployee"><option value="">Todos os funcionários</option></select><select id="filterPriority"><option value="">Todas as prioridades</option><option value="alta">Prioridade alta</option><option value="media">Prioridade média</option><option value="baixa">Prioridade baixa</option></select><select id="filterStatus"><option value="">Todos os status</option><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="review">Em revisão</option><option value="done">Concluído</option></select></div>
+        <div class="kanban" id="kanban"></div>
+        <div class="history-head"><div><h3>Histórico de tarefas concluídas</h3><p>Atividades finalizadas pela equipe.</p></div><span class="history-count" id="historyCount">0 concluídas</span></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+      <section class="page" id="page-employees">
+        <div class="page-heading"><div><div class="eyebrow">EQUIPE</div><h2>Funcionários</h2><p>Cadastre e mantenha os dados da equipe organizados.</p></div><button class="primary" id="newEmployeeBtn">＋ Cadastrar funcionário</button></div>
+        <div class="employee-summary" id="employeeSummary"></div><div class="employee-grid" id="employeeGrid"></div>
+      </section>
+      <section class="page" id="page-assign">
+        <div class="page-heading"><div><div class="eyebrow">GESTÃO DA EQUIPE</div><h2>Distribuir funções</h2><p>Selecione um funcionário para visualizar e administrar suas responsabilidades.</p></div></div>
+        <div class="assign-layout"><aside class="panel employee-picker"><h3>Funcionários</h3><p>Selecione para ver as tarefas atribuídas.</p><div id="employeePicker"></div></aside><div class="panel assigned-panel"><div id="assignedContent"><div class="empty-state"><div class="empty-icon">♙</div><h3>Selecione um funcionário</h3><p>As responsabilidades atribuídas aparecerão aqui.</p></div></div></div></div>
+      </section>
+      <section class="page" id="page-share">
+        <div class="page-heading"><div><div class="eyebrow">COMUNICAÇÃO</div><h2>Compartilhar responsabilidades</h2><p>Gere um resumo organizado para enviar à equipe pelo WhatsApp.</p></div></div>
+        <div class="share-layout"><div class="panel share-controls"><div class="field"><label for="shareTarget">O que deseja compartilhar?</label><select id="shareTarget"><option value="all">Todas as tarefas da equipe</option></select></div><div class="field"><label for="shareScope">Incluir tarefas</label><select id="shareScope"><option value="active">Em aberto e em andamento</option><option value="all">Todas, incluindo concluídas</option><option value="done">Somente concluídas</option></select></div><div class="share-note"><span>✦</span><div><strong>Mensagem pronta para enviar</strong><p>O texto será organizado automaticamente com nomes, prazos, prioridades e status.</p></div></div><div class="share-buttons"><button class="primary" id="whatsappBtn">↗ Abrir WhatsApp</button><button class="secondary" id="copyBtn">▢ Copiar mensagem</button></div></div><div class="panel preview-panel"><div class="preview-head"><div><h3>Pré-visualização</h3><p>Confira a mensagem antes de compartilhar.</p></div><span class="live-label">AO VIVO</span></div><pre id="messagePreview"></pre></div></div>
+      </section>
+    </main>
+    <footer><span>PLANEJAMENTO LOJA 10</span><span>Organização simples. Equipe alinhada.</span></footer>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">CADASTRO</div><h2 id="modalTitle">Nova tarefa</h2></div><button class="close-btn" id="closeModal" aria-label="Fechar">×</button></div><form id="taskForm"><input type="hidden" id="taskId"><div class="field"><label for="taskName">Nome da tarefa *</label><input id="taskName" maxlength="100" required placeholder="Ex.: Organizar estoque de bebidas"></div><div class="field"><label for="taskDescription">Descrição</label><textarea id="taskDescription" rows="3" maxlength="500" placeholder="Detalhes e orientações da responsabilidade..."></textarea></div><div class="form-row"><div class="field"><label for="taskEmployee">Funcionário responsável</label><select id="taskEmployee"><option value="">Não atribuído</option></select></div><div class="field"><label for="taskDate">Prazo</label><input type="date" id="taskDate"></div></div><div class="form-row"><div class="field"><label for="taskPriority">Prioridade</label><select id="taskPriority"><option value="media">Média</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></div><div class="field"><label for="taskStatus">Status</label><select id="taskStatus"><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="review">Em revisão</option><option value="done">Concluído</option></select></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button type="submit" class="primary">Salvar tarefa</button></div></form><form id="employeeForm" hidden><input type="hidden" id="employeeId"><div class="field"><label for="employeeName">Nome do funcionário *</label><input id="employeeName" maxlength="80" required placeholder="Nome completo"></div><div class="field"><label for="employeeRole">Função</label><input id="employeeRole" maxlength="80" placeholder="Ex.: Estoque, caixa, atendimento"></div><div class="modal-actions"><button type="button" class="secondary" id="cancelEmployee">Cancelar</button><button type="submit" class="primary">Salvar funcionário</button></div></form></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
