@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#f5f7fb">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loja 10">
   <meta name="description" content="Planejamento de tarefas e responsabilidades da Loja 10.">
   <title>PLANEJAMENTO LOJA 10</title>
   <style>
@@ -250,5 +254,17 @@
   window.addEventListener('focus',()=>{if(syncOverdue())render();});
 })();
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('/service-worker.js');
+      console.log('Pet da Loja 10: serviço de notificações preparado!');
+    } catch (error) {
+      console.error('Erro ao registrar notificações:', error);
+    }
+  });
+}
+</script>
 </body>
 </html>
