@@ -1,22 +1,12 @@
 
-const CACHE_NAME = "loja10-pet-v1";
+const CACHE_NAME = "loja10-pet-v2";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    Promise.all([
-      self.clients.claim(),
-      caches.keys().then(keys =>
-        Promise.all(
-          keys.filter(key => key !== CACHE_NAME)
-            .map(key => caches.delete(key))
-        )
-      )
-    ])
-  );
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener("push", event => {
